@@ -11,5 +11,8 @@ const PATHS = [
 
 export default function sitemap() {
   const base = 'https://www.byebyebalance.com';
-  return PATHS.map(([path, priority]) => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency: 'monthly', priority }));
+  // No lastModified: "now" on every build would tell Google every page changed
+  // each deploy, and it learns to ignore the dates. Leave it out until there
+  // are real per-page dates.
+  return PATHS.map(([path, priority]) => ({ url: `${base}${path}`, changeFrequency: 'monthly', priority }));
 }
